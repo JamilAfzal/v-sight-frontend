@@ -146,7 +146,7 @@ export const MOCK_CLINICAL_DATA = [
 ];
 
 export const TEAM = [
-  { name: 'Ali Raza', role: 'Founder', image: '/regenerated_image_1777588749684.png' },
+  { name: 'Ali Raza', role: 'Founder', image: '/regenerated_image_1777588618154.png' },
   // { name: 'Ariba Rizvi', role: 'Co-Founder', image: '/regenerated_image_1777588751877.png' },
   // { name: 'Sir Umair', role: 'Supervisor', image: '/regenerated_image_1777588753259.png' },
 ];

@@ -1,16 +1,18 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 @theme {
   --color-brand-bg: #0F172A;
   --color-glass-white: rgba(255, 255, 255, 0.05);
   --color-glass-border: rgba(255, 255, 255, 0.1);
+  --font-sans: "Poppins", sans-serif;
 }
 
 @layer base {
   body {
     @apply bg-brand-bg text-white font-sans;
   }
-}
+}  
 
 .mesh-gradient-bg {
   position: fixed;
