@@ -490,7 +490,6 @@
   color: #64748b;
 }
 
-/* Success Screen */
 .success-icon {
   width: 5rem;
   height: 5rem;
@@ -545,7 +544,7 @@
   50% { opacity: 1; }
 }
 
-/* Error Message */
+
 .error-message {
   margin-bottom: 1.5rem;
   padding: 0.75rem;
@@ -557,7 +556,6 @@
   font-weight: 500;
 }
 
-/* Navbar Styles */
 .navbar {
   position: fixed;
   top: 0;
@@ -588,7 +586,6 @@
   transform: scale(0.95);
 }
 
-/* Hero Section */
 .hero-badge {
   display: inline-block;
   padding: 0.375rem 1rem;
@@ -629,7 +626,6 @@
   font-weight: 500;
 }
 
-/* Buttons */
 .btn-primary {
   background: var(--indigo-gradient);
   color: white;
