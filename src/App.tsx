@@ -36,7 +36,7 @@ interface UserProfile {
   initialVa: string;
   currentVa: string;
   currentLevel: number;
-  lastLevelUpdate: string; // ISO Date
+  lastLevelUpdate: string;
   isLocked: boolean;
   accuracyTrend: number[];
   assignedTier: 'autopilot' | 'hybrid' | 'professional';
@@ -68,20 +68,19 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0F172A]/80 backdrop-blur-xl border-b border-white/10 px-6 py-4">
+    <nav className="navbar">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-3 cursor-pointer group" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <div className="w-10 h-10 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/20 group-hover:scale-110 transition-transform duration-300">V</div>
           <span className="text-2xl font-bold tracking-tight text-white">V <span className="text-indigo-400">Sight</span></span>
         </div>
         
-        {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
             <button 
               key={item.label} 
               onClick={() => handleNav(item.id)}
-              className="text-xs font-bold text-slate-400 hover:text-white transition-all duration-300 uppercase tracking-widest hover:scale-105 active:scale-95"
+              className="nav-link"
             >
               {item.label}
             </button>
@@ -116,7 +115,6 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div 
@@ -155,27 +153,27 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <div className="inline-block px-4 py-1.5 mb-6 text-xs font-black tracking-widest text-indigo-400 uppercase bg-indigo-500/10 backdrop-blur-md border border-indigo-500/20 rounded-full">
+        <div className="hero-badge">
           AI-Powered Vision Therapy
         </div>
-        <h1 className="text-6xl md:text-7xl font-black text-white leading-tight mb-6 tracking-tighter">
+        <h1 className="hero-title">
           Personalized Vision Therapy <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">That Works.</span>
+          <span className="hero-title-gradient">That Works.</span>
         </h1>
-        <p className="text-lg text-slate-400 leading-relaxed mb-10 max-w-lg font-medium">
+        <p className="hero-description">
           Engaging exercises tailored to your needs for better vision and eye coordination. Start your journey towards clearer vision today.
         </p>
         <div className="flex flex-wrap gap-4">
           <button 
             onClick={onStart}
-            className="group relative inline-flex items-center gap-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-2xl font-black text-lg hover:from-indigo-500 hover:to-purple-500 transition-all shadow-2xl shadow-indigo-500/20 transform hover:-translate-y-1 active:translate-y-0"
+            className="btn-primary"
           >
             START YOUR THERAPY
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </button>
           <button 
             onClick={() => scrollToSection('services')}
-            className="px-8 py-4 rounded-2xl font-black text-lg border border-white/10 text-white hover:bg-white/5 transition-all"
+            className="btn-secondary"
           >
             EXPLORE SERVICES
           </button>
@@ -191,31 +189,31 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
       >
         <div className="grid grid-cols-2 gap-6 p-4">
           <div className="space-y-6 pt-12">
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-[2.5rem] shadow-2xl hover:scale-105 transition-transform group">
-              <div className="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center mb-6 border border-emerald-500/20 group-hover:rotate-12 transition-transform">
+            <div className="stat-card">
+              <div className="stat-icon bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <div className="text-4xl font-black text-white mb-1">91%</div>
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Effective Rate</div>
+              <div className="stat-value">91%</div>
+              <div className="stat-label">Effective Rate</div>
             </div>
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-[2.5rem] shadow-2xl hover:scale-105 transition-transform group">
-              <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6 border border-amber-500/20 group-hover:rotate-12 transition-transform">
+            <div className="stat-card">
+              <div className="stat-icon bg-amber-500/10 text-amber-400 border border-amber-500/20">
                 <Award className="w-8 h-8" />
               </div>
-              <div className="text-4xl font-black text-white mb-1">10k+</div>
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Patients Helped</div>
+              <div className="stat-value">10k+</div>
+              <div className="stat-label">Patients Helped</div>
             </div>
           </div>
           <div className="space-y-6">
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-[2.5rem] shadow-2xl hover:scale-105 transition-transform group">
-              <div className="w-14 h-14 bg-blue-500/10 text-blue-400 rounded-2xl flex items-center justify-center mb-6 border border-blue-500/20 group-hover:rotate-12 transition-transform">
+            <div className="stat-card">
+              <div className="stat-icon bg-blue-500/10 text-blue-400 border border-blue-500/20">
                 <Target className="w-8 h-8" />
               </div>
-              <div className="text-4xl font-black text-white mb-1">95%</div>
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Satisfaction</div>
+              <div className="stat-value">95%</div>
+              <div className="stat-label">Satisfaction</div>
             </div>
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-[2.5rem] shadow-2xl hover:scale-105 transition-transform group">
-              <div className="w-14 h-14 bg-purple-500/10 text-purple-400 rounded-2xl flex items-center justify-center mb-6 border border-purple-500/20 group-hover:rotate-12 transition-transform">
+            <div className="stat-card">
+              <div className="stat-icon bg-purple-500/10 text-purple-400 border border-purple-500/20">
                 <Brain className="w-8 h-8" />
               </div>
               <div className="text-lg font-normal text-white leading-tight uppercase tracking-tight">Scientifically Backed</div>
@@ -226,7 +224,7 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
     </section>
 
     {/* Services Section */}
-    <section id="services" className="py-32 bg-slate-900/50 relative">
+    <section id="services" className="py-32 relative">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="text-center mb-20">
           <h2 className="text-xs font-black tracking-[0.3em] text-indigo-400 uppercase mb-4">Therapeutic Programs</h2>
@@ -240,22 +238,22 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white/5 backdrop-blur-xl border border-white/10 p-12 rounded-[3.5rem] shadow-2xl hover:bg-white/[0.08] transition-all group"
+              className="service-card"
             >
-              <div className={cn("w-20 h-20 rounded-[2rem] flex items-center justify-center mb-10 transition-transform group-hover:scale-110", service.color)}>
+              <div className={cn("service-icon", service.color)}>
                 <service.icon className="w-10 h-10" />
               </div>
               <div className="flex items-center gap-4 mb-4">
-                <span className="text-[10px] font-black uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full">{service.mode}</span>
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full">{service.access}</span>
+                <span className="service-badge service-badge-mode">{service.mode}</span>
+                <span className="service-badge service-badge-access">{service.access}</span>
               </div>
-              <h4 className="text-3xl font-black text-white mb-6 tracking-tight">{service.title}</h4>
-              <p className="text-slate-400 text-lg leading-relaxed mb-10 font-medium">{service.description}</p>
+              <h4 className="service-title">{service.title}</h4>
+              <p className="service-description">{service.description}</p>
               
-              <ul className="space-y-4 mb-10">
+              <ul className="feature-list">
                 {service.features.map(f => (
-                  <li key={f} className="flex items-center gap-3 text-slate-300 font-bold text-sm">
-                    <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                  <li key={f} className="feature-item">
+                    <div className="feature-dot" />
                     {f}
                   </li>
                 ))}
@@ -263,7 +261,7 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
 
               <button 
                 onClick={onStart}
-                className="w-full bg-white text-slate-900 p-5 rounded-2xl font-black text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-white/5"
+                className="w-full btn-primary  justify-center"
               >
                 BOOK INITIAL CONSULTATION
               </button>
@@ -284,7 +282,7 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
           >
             <h2 className="text-xs font-black tracking-[0.3em] text-indigo-400 uppercase mb-4">The Future of Vision</h2>
             <h3 className="text-5xl font-black text-white tracking-tighter mb-8 leading-tight">
-              V Sight: Pakistan’s first <span className="text-indigo-400 italic">Digital Therapeutics (DTx)</span> platform.
+              V Sight: Pakistan's first <span className="text-indigo-400 italic">Digital Therapeutics (DTx)</span> platform.
             </h3>
             <p className="text-slate-400 text-lg leading-relaxed mb-10 font-medium">
               Transitioning patients from invasive surgery to non-surgical 4K digital therapy via AI-driven gamification. We are pioneering a new era of eye care in Pakistan and beyond, democratizing access to neuro-visual rehabilitation.
@@ -332,7 +330,7 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
     </section>
 
     {/* Contact Footer Section */}
-    <footer id="contact" className="bg-slate-900 pt-24 pb-12">
+    <footer id="contact" className="footer">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-12 mb-20">
           <div className="md:col-span-2">
@@ -371,7 +369,7 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
             <ul className="space-y-4">
               {['Home', 'Services', 'About us', 'Clinical Trials', 'Privacy Policy'].map(link => (
                 <li key={link}>
-                  <button className="text-slate-400 hover:text-white transition-colors font-bold text-sm tracking-tight">{link}</button>
+                  <button className="footer-link">{link}</button>
                 </li>
               ))}
             </ul>
@@ -395,10 +393,10 @@ const LandingPage = ({ onStart }: { onStart: () => void }) => (
           <h2 className="text-4xl font-black text-slate-900 mb-4 tracking-tight">Meet Our Team</h2>
           <p className="text-slate-500 max-w-xl mx-auto font-medium">World-class experts leading the charge in digital vision therapy.</p>
         </div>
-        <div className="grid grid-cols-1  gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {TEAM.map((member) => (
             <div key={member.name} className="flex flex-col items-center text-center group">
-              <div className="w-48 h-48 rounded-[3rem] overflow-hidden mb-6 shadow-2xl shadow-indigo-900/10   transition-all duration-500 border-4 border-transparent group-hover:border-indigo-500/20">
+              <div className="w-48 h-48 rounded-[3rem] overflow-hidden mb-6 shadow-2xl shadow-indigo-900/10 transition-all duration-500 border-4 border-transparent group-hover:border-indigo-500/20">
                 <img src={member.image} alt={member.name} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" />
               </div>
               <h3 className="text-2xl font-black text-slate-900 mb-1 tracking-tight">{member.name}</h3>
@@ -425,11 +423,11 @@ const SignUp = ({ onNext, onBack }: { onNext: (data: any) => void, onBack: () =>
   };
 
   return (
-    <div className="pt-32 min-h-screen flex items-center justify-center px-6">
+    <div className="pt-32 min-h-screen flex items-center justify-center px-6 central-bg-color">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] shadow-2xl relative"
+        className="glass-card w-full max-w-md p-10 relative"
       >
         <button 
           onClick={onBack}
@@ -438,8 +436,8 @@ const SignUp = ({ onNext, onBack }: { onNext: (data: any) => void, onBack: () =>
           <ChevronLeft className="w-5 h-5" />
         </button>
         <div className="text-center mb-10">
-          <h2 className="text-4xl font-black text-white mb-2 tracking-tight">Create Account</h2>
-          <p className="text-slate-400 font-medium">Start your personalized therapy journey today</p>
+          <h2 className="auth-title">Create Account</h2>
+          <p className="auth-subtitle">Start your personalized therapy journey today</p>
         </div>
         
         {error && (
@@ -455,7 +453,7 @@ const SignUp = ({ onNext, onBack }: { onNext: (data: any) => void, onBack: () =>
               type="text" 
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-white placeholder-slate-600"
+              className="auth-input"
               placeholder="John Doe"
             />
           </div>
@@ -465,7 +463,7 @@ const SignUp = ({ onNext, onBack }: { onNext: (data: any) => void, onBack: () =>
               type="email" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-white placeholder-slate-600"
+              className="auth-input"
               placeholder="name@example.com"
             />
           </div>
@@ -475,20 +473,20 @@ const SignUp = ({ onNext, onBack }: { onNext: (data: any) => void, onBack: () =>
               type="password" 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-white placeholder-slate-600"
+              className="auth-input"
               placeholder="••••••••"
             />
           </div>
           <button 
             onClick={handleProceed}
-            className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 rounded-2xl font-black text-lg hover:from-indigo-500 hover:to-purple-500 transition-all shadow-xl shadow-indigo-500/20 active:scale-95"
+            className="classic-btn w-full text-white p-4 rounded-2xl font-black text-lg shadow-xl active:scale-95"
           >
             Continue
           </button>
         </div>
         
         <p className="mt-8 text-center text-sm text-slate-400">
-          Already have an account? <button className="text-indigo-400 font-bold hover:underline">Sign In</button>
+          Already have an account? <button className="font-bold hover:underline">Sign In</button>
         </p>
       </motion.div>
     </div>
@@ -506,11 +504,11 @@ const Setup = ({ onComplete, onBack }: { onComplete: (config: any) => void, onBa
     : ['1.0', '0.8', '0.6', '0.5', '0.3', '0.2', '0.0'];
 
   return (
-    <div className="pt-32 min-h-screen flex items-center justify-center px-6">
+    <div className="pt-32 min-h-screen flex items-center justify-center px-6 central-bg-color">
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] shadow-2xl w-full max-w-xl relative"
+        className="glass-card w-full max-w-xl p-10 relative"
       >
         <button 
           onClick={onBack}
@@ -537,8 +535,8 @@ const Setup = ({ onComplete, onBack }: { onComplete: (config: any) => void, onBa
                 className="absolute top-12 right-0 left-0 z-10 bg-slate-800 border border-white/10 p-4 rounded-2xl text-left text-xs text-slate-300 leading-relaxed shadow-2xl"
               >
                 <div className="font-bold text-white mb-2">VA Scales Guide</div>
-                <p className="mb-2"><strong>Snellen:</strong> Traditional scale (e.g. 6/6 is 20/20). Numbers represent the distance at which a person with normal vision can read the same line.</p>
-                <p><strong>LogMAR:</strong> Logarithm of the Minimum Angle of Resolution. 0.0 is perfect vision, higher values mean poorer vision. Used for clinical research.</p>
+                <p className="mb-2"><strong>Snellen:</strong> Traditional scale (e.g. 6/6 is 20/20).</p>
+                <p><strong>LogMAR:</strong> Logarithm of the Minimum Angle of Resolution.</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -625,7 +623,7 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
   };
 
   return (
-    <div className="pt-28 pb-12 min-h-screen px-6">
+    <div className="pt-28 pb-12 min-h-screen px-6 central-bg-color">
       <div className="max-w-7xl mx-auto">
         <header className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
           <div>
@@ -656,7 +654,7 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="max-w-md mx-auto bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] shadow-2xl text-center"
+            className="max-w-md mx-auto glass-card p-10 text-center"
           >
             <div className="w-16 h-16 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/20 mx-auto">
               <Settings className="w-8 h-8" />
@@ -684,8 +682,7 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
             animate={{ opacity: 1, y: 0 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
           >
-            {/* Health Journey Progress */}
-            <div className="md:col-span-2 bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] shadow-2xl">
+            <div className="md:col-span-2 clinical-card">
               <div className="flex items-center justify-between mb-10">
                 <h3 className="text-2xl font-black text-white tracking-tight">Your Health Journey</h3>
                 <div className="px-4 py-2 bg-emerald-500/10 text-emerald-400 rounded-full text-xs font-black uppercase tracking-widest border border-emerald-500/20">
@@ -698,8 +695,8 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Baseline: {user.initialVa}</span>
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Target: 6/6</span>
                 </div>
-                <div className="w-full h-4 bg-white/5 rounded-full overflow-hidden p-1 border border-white/10">
-                   <div className="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.3)]" style={{ width: '65%' }} />
+                <div className="progress-bar">
+                   <div className="progress-fill" style={{ width: '65%' }} />
                 </div>
               </div>
 
@@ -718,12 +715,11 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
               </div>
 
               <p className="mt-10 text-slate-400 font-medium leading-relaxed italic">
-                "Keep going! Your vision is becoming clearer every day. You've completed 65% of your recommended primary recovery phase."
+                "Keep going! Your vision is becoming clearer every day."
               </p>
             </div>
 
-            {/* Daily Engagement */}
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] shadow-2xl flex flex-col justify-between">
+            <div className="clinical-card flex flex-col justify-between">
                <div>
                   <h3 className="text-xl font-black text-white mb-8 tracking-tight">Today's Focus</h3>
                   <div className="space-y-6">
@@ -760,8 +756,7 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
             className="space-y-10"
           >
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-               {/* Doctor Chart: VA vs Difficulty */}
-               <div className="lg:col-span-2 bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] shadow-2xl">
+               <div className="lg:col-span-2 clinical-card">
                   <div className="flex items-center justify-between mb-8">
                     <div>
                       <h3 className="text-xl font-black text-white tracking-tight">VA Recovery Correlation</h3>
@@ -794,9 +789,8 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
                   </div>
                </div>
 
-               {/* Metrics Panel */}
                <div className="space-y-6">
-                  <div className="bg-white/5 border border-white/10 p-8 rounded-[2.5rem]">
+                  <div className="glass-card p-8">
                     <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Functional Contrast</div>
                     <div className="flex items-end justify-between">
                       <div className="text-4xl font-black text-white">88%</div>
@@ -805,14 +799,14 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
                       </div>
                     </div>
                   </div>
-                  <div className="bg-white/5 border border-white/10 p-8 rounded-[2.5rem]">
+                  <div className="glass-card p-8">
                     <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Response Time (Neural)</div>
                     <div className="flex items-end justify-between">
                       <div className="text-4xl font-black text-white">480ms</div>
                       <div className="text-xs font-bold text-emerald-400">↓ 15% Improved</div>
                     </div>
                   </div>
-                  <div className="bg-white/5 border border-white/10 p-8 rounded-[2.5rem]">
+                  <div className="glass-card p-8">
                     <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Session Adherence</div>
                     <div className="flex items-end justify-between">
                       <div className="text-4xl font-black text-white">96%</div>
@@ -825,7 +819,7 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
             <div className="bg-indigo-600/10 border border-indigo-500/20 p-10 rounded-[3rem] flex flex-col md:flex-row items-center justify-between gap-8">
                <div className="max-w-xl">
                   <h4 className="text-xl font-black text-white mb-2">Automated Clinical Intelligence</h4>
-                  <p className="text-slate-400 font-medium">Neural mapping suggests a strong correlation between difficulty Level 5 (Functional Adaptation) and the decrease in suppression frequency. Recommendation: Push for Precision Mastery (Hard Tier) in the next 14 sessions.</p>
+                  <p className="text-slate-400 font-medium">Neural mapping suggests a strong correlation between difficulty Level 5 and the decrease in suppression frequency.</p>
                </div>
                <button className="whitespace-nowrap bg-white text-slate-900 px-8 py-4 rounded-2xl font-black text-sm shadow-2xl hover:scale-105 transition-all">
                   EXPORT PDF CASE FILE
@@ -840,7 +834,7 @@ const ClinicalDashboard = ({ user }: { user: UserProfile }) => {
 
 const Dashboard = ({ user, onNavigate }: { user: UserProfile, onNavigate: (s: Screen) => void }) => {
   return (
-    <div className="pt-28 pb-12 min-h-screen px-6">
+    <div className="pt-28 pb-12 min-h-screen px-6 central-bg-color">
       <div className="max-w-7xl mx-auto">
         <header className="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-6">
           <div>
@@ -866,10 +860,9 @@ const Dashboard = ({ user, onNavigate }: { user: UserProfile, onNavigate: (s: Sc
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {/* Main Analytics Card */}
-          <div className="md:col-span-2 bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-[2.5rem] shadow-2xl">
-            <div className="flex items-center justify-between mb-8">
-              <h3 className="text-xl font-black text-white flex items-center gap-2">
+          <div className="md:col-span-2 dashboard-card">
+            <div className="dashboard-header">
+              <h3 className="dashboard-title">
                 <LineChart className="w-6 h-6 text-indigo-400" />
                 Recent Progress
               </h3>
@@ -901,7 +894,6 @@ const Dashboard = ({ user, onNavigate }: { user: UserProfile, onNavigate: (s: Sc
             </div>
           </div>
 
-          {/* Quick Actions / Stats */}
           <div className="space-y-8">
             <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-8 rounded-[2.5rem] text-white shadow-2xl">
               <div className="flex justify-between items-start mb-6">
@@ -913,12 +905,12 @@ const Dashboard = ({ user, onNavigate }: { user: UserProfile, onNavigate: (s: Sc
                   <History className="w-6 h-6" />
                 </div>
               </div>
-              <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
-                <div className="w-1/2 h-full bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,0.5)]" />
+              <div className="progress-bar">
+                <div className="progress-fill" style={{ width: '50%' }} />
               </div>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-[2.5rem] shadow-2xl">
+            <div className="dashboard-card">
               <h3 className="text-lg font-black text-white mb-6 uppercase tracking-widest text-xs">Daily Quests</h3>
               <div className="space-y-4">
                 {[
@@ -943,64 +935,62 @@ const Dashboard = ({ user, onNavigate }: { user: UserProfile, onNavigate: (s: Sc
           </div>
         </div>
 
-          {/* Featured Games */}
-          <section className="mb-12">
-            <div className="flex items-center justify-between mb-8">
-              <h3 className="text-2xl font-black text-white tracking-tight">Today's Regimen</h3>
-              <div className="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[10px] font-black uppercase text-indigo-400 tracking-widest">
-                Tier: {user.assignedTier} Tracking Active
+        <section className="mb-12">
+          <div className="flex items-center justify-between mb-8">
+            <h3 className="text-2xl font-black text-white tracking-tight">Today's Regimen</h3>
+            <div className="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[10px] font-black uppercase text-indigo-400 tracking-widest">
+              Tier: {user.assignedTier} Tracking Active
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {GAMES.slice(0, 3).map((game) => (
+              <div 
+                key={game.id}
+                onClick={() => onNavigate(game.id as any)}
+                className="game-card"
+              >
+                <div className="game-image-container">
+                  <img src={game.image} alt={game.name} className="game-image" />
+                  <div className="game-overlay" />
+                </div>
+                <div className="game-content">
+                  <div className={cn("game-icon", game.color)}>
+                    <game.icon className="w-6 h-6" />
+                  </div>
+                  <h4 className="game-name">{game.name}</h4>
+                  <p className="game-description">{game.description}</p>
+                  <div className="game-launch-btn">
+                    Start Session <ChevronRight className="w-4 h-4" />
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {GAMES.slice(0, 3).map((game) => (
-                <div 
-                  key={game.id}
-                  onClick={() => onNavigate(game.id as any)}
-                  className="group relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2.5rem] overflow-hidden cursor-pointer hover:bg-white/[0.08] transition-all"
-                >
-                   <div className="aspect-video relative overflow-hidden">
-                      <img src={game.image} alt={game.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
-                   </div>
-                   <div className="p-8 relative">
-                      <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110", game.color)}>
-                         <game.icon className="w-6 h-6" />
-                      </div>
-                      <h4 className="text-xl font-black text-white mb-2">{game.name}</h4>
-                      <p className="text-slate-400 text-sm font-medium leading-relaxed mb-6 line-clamp-2">{game.description}</p>
-                      <div className="flex items-center gap-2 text-indigo-400 font-bold text-xs uppercase tracking-widest">
-                         Start Session <ChevronRight className="w-4 h-4" />
-                      </div>
-                   </div>
-                </div>
-              ))}
-            </div>
-          </section>
+            ))}
+          </div>
+        </section>
 
-          {/* Tier Logic Info */}
-          <section className="bg-white/5 border border-white/10 p-10 rounded-[3rem]">
-            <div className="grid md:grid-cols-3 gap-10">
-              {SERVICES.map(service => (
-                <div key={service.id} className={cn("space-y-4", user.assignedTier === service.id.replace('ai-', '') ? "opacity-100" : "opacity-40 grayscale")}>
-                   <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center", service.color)}>
-                      <service.icon className="w-6 h-6" />
-                   </div>
-                   <h4 className="text-lg font-black text-white">{service.title}</h4>
-                   <p className="text-slate-400 text-xs font-medium leading-relaxed">{service.description}</p>
-                   {user.assignedTier === service.id.replace('ai-', '') && (
-                     <div className="inline-block px-3 py-1 bg-white/10 rounded-full text-[10px] font-black text-indigo-400 uppercase tracking-widest">Your Current Tier</div>
-                   )}
+        <section className="glass-card p-10">
+          <div className="grid md:grid-cols-3 gap-10">
+            {SERVICES.map(service => (
+              <div key={service.id} className={cn("space-y-4", user.assignedTier === service.id.replace('ai-', '') ? "opacity-100" : "opacity-40 grayscale")}>
+                <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center", service.color)}>
+                  <service.icon className="w-6 h-6" />
                 </div>
-              ))}
-            </div>
-          </section>
-        </div>
+                <h4 className="text-lg font-black text-white">{service.title}</h4>
+                <p className="text-slate-400 text-xs font-medium leading-relaxed">{service.description}</p>
+                {user.assignedTier === service.id.replace('ai-', '') && (
+                  <div className="inline-block px-3 py-1 bg-white/10 rounded-full text-[10px] font-black text-indigo-400 uppercase tracking-widest">Your Current Tier</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
-    );
-  };
+    </div>
+  );
+};
 
 const GamesSelection = ({ onPlay }: { onPlay: (g: any) => void }) => (
-  <div className="pt-28 pb-12 min-h-screen px-6">
+  <div className="pt-28 pb-12 min-h-screen px-6 central-bg-color">
     <div className="max-w-7xl mx-auto">
       <div className="mb-12">
         <h1 className="text-4xl font-black text-white mb-4 tracking-tight">Therapy Lab</h1>
@@ -1014,18 +1004,18 @@ const GamesSelection = ({ onPlay }: { onPlay: (g: any) => void }) => (
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ scale: 1.02 }}
-            className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[3rem] overflow-hidden shadow-2xl group cursor-pointer"
+            className="game-card"
             onClick={() => onPlay(game)}
           >
-            <div className="relative h-56 overflow-hidden">
-               <img src={game.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60" />
-               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-               <div className="absolute bottom-6 left-6 flex items-center gap-3">
-                  <div className={cn("p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10", game.color.split(' ')[1])}>
-                    <game.icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-2xl font-black text-white tracking-tight">{game.name}</h3>
-               </div>
+            <div className="game-image-container h-56">
+              <img src={game.image} className="game-image" />
+              <div className="game-overlay" />
+              <div className="absolute bottom-6 left-6 flex items-center gap-3">
+                <div className={cn("p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10", game.color.split(' ')[1])}>
+                  <game.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-black text-white tracking-tight">{game.name}</h3>
+              </div>
             </div>
             <div className="p-8">
               <p className="text-slate-400 mb-6 leading-relaxed font-medium">{game.description}</p>
@@ -1060,7 +1050,6 @@ const GamePlay = ({ game, onEnd }: { game: any, onEnd: (score: number) => void }
     }
   }, [timeLeft, isGameOver]);
 
-  // Game Logic for "Bubble Pop" style or "Contrast"
   const [target, setTarget] = useState({ x: 50, y: 50, size: 60, opacity: 1 });
 
   const regenerateTarget = () => {
@@ -1079,12 +1068,7 @@ const GamePlay = ({ game, onEnd }: { game: any, onEnd: (score: number) => void }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0F172A] flex flex-col pt-12 items-center">
-      <div className="mesh-gradient-bg">
-        <div className="mesh-gradient-1" />
-        <div className="mesh-gradient-2" />
-      </div>
-
+    <div className="game-container">
       <div className="w-full max-w-4xl px-6 flex items-center justify-between text-white mb-8 z-10">
         <button onClick={() => onEnd(0)} className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors font-bold uppercase tracking-widest text-xs">
           <ChevronLeft className="w-4 h-4" /> Quit Session
@@ -1105,13 +1089,13 @@ const GamePlay = ({ game, onEnd }: { game: any, onEnd: (score: number) => void }
         </div>
       </div>
 
-      <div className="relative w-full max-w-4xl aspect-video bg-white/5 backdrop-blur-xl border border-white/10 rounded-[3rem] shadow-2xl overflow-hidden cursor-crosshair z-10">
+      <div className="game-canvas">
         {!isGameOver ? (
           <motion.div
             key={`${target.x}-${target.y}`}
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="absolute rounded-full flex items-center justify-center p-2"
+            className="game-target"
             style={{ 
               left: `${target.x}%`, 
               top: `${target.y}%`, 
@@ -1122,7 +1106,7 @@ const GamePlay = ({ game, onEnd }: { game: any, onEnd: (score: number) => void }
             }}
             onMouseDown={handleTargetClick}
           >
-            <div className="w-full h-full rounded-full border-4 border-white/20 animate-ping" />
+            <div className="target-pulse" />
           </motion.div>
         ) : (
           <motion.div 
@@ -1136,11 +1120,11 @@ const GamePlay = ({ game, onEnd }: { game: any, onEnd: (score: number) => void }
             <h2 className="text-4xl font-black text-white mb-2 tracking-tight">Session Complete!</h2>
             <p className="text-xl text-slate-400 mb-10 font-medium">Your accuracy was impressive.</p>
             <div className="grid grid-cols-2 gap-6 mb-10">
-               <div className="bg-white/5 border border-white/10 p-8 rounded-[2rem] text-center min-w-[160px]">
+               <div className="glass-card p-8 text-center min-w-[160px]">
                   <div className="text-indigo-400 text-4xl font-black mb-1">{score}</div>
                   <div className="text-slate-500 text-[10px] font-black uppercase tracking-widest">Points</div>
                </div>
-               <div className="bg-white/5 border border-white/10 p-8 rounded-[2rem] text-center min-w-[160px]">
+               <div className="glass-card p-8 text-center min-w-[160px]">
                   <div className="text-emerald-400 text-4xl font-black mb-1">+12%</div>
                   <div className="text-slate-500 text-[10px] font-black uppercase tracking-widest">Progress</div>
                </div>
@@ -1178,7 +1162,7 @@ export default function App() {
   if (role === 'public') {
     if (showAuth) return <AuthPortal onBack={() => setShowAuth(false)} />;
     return (
-      <div className="font-sans antialiased text-white selection:bg-indigo-500/30 selection:text-white">
+      <div className="font-sans antialiased text-white selection:text-white central-bg-color">
         <div className="mesh-gradient-bg">
           <div className="mesh-gradient-1" />
           <div className="mesh-gradient-2" />
@@ -1210,4 +1194,3 @@ export default function App() {
     </PortalLayout>
   );
 }
-
