@@ -265,6 +265,7 @@ export const AuthPortal: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       exit={{ opacity: 0, y: -30 }}
       transition={{ type: "spring", stiffness: 100 }}
       className="auth-card signup-card"
+      style={{ maxWidth: '720px', width: '100%' }}
     >
       <motion.button 
         onClick={() => setView('login')}
@@ -276,7 +277,7 @@ export const AuthPortal: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       </motion.button>
 
       <div className="text-center mb-6">
-        <div className="auth-icon-medium  auth-logo mx-auto">
+        <div className="auth-icon-medium auth-logo mx-auto">
           <User className="w-7 h-7 text-white" />
         </div>
         <h2 className="auth-title">Patient Registration</h2>
@@ -285,64 +286,69 @@ export const AuthPortal: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
       <AnimatePresence>
         {error && (
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="error-message text-center"
-          >
-            {error}
-          </motion.div>
+         <motion.div 
+  key="signup"
+  initial={{ opacity: 0, y: 30 }}
+  animate={{ opacity: 1, y: 0 }}
+  exit={{ opacity: 0, y: -30 }}
+  
+  layout={false}
+  className="auth-card signup-card"
+></motion.div>
         )}
       </AnimatePresence>
 
       <form onSubmit={handleSignUp} className="space-y-4">
-        <div className="input-wrapper">
-          <User className="input-icon" />
-          <input 
-            placeholder="Full Name"
-            value={signUpData.name}
-            onChange={(e) => setSignUpData({...signUpData, name: e.target.value})}
-            className="auth-input"
-            required
-          />
+        <div className="grid grid-cols-2 gap-4">
+          <div className="input-wrapper">
+            <User className="input-icon" />
+            <input 
+              placeholder="Full Name"
+              value={signUpData.name}
+              onChange={(e) => setSignUpData({...signUpData, name: e.target.value})}
+              className="auth-input"
+              required
+            />
+          </div>
+
+          <div className="input-wrapper">
+            <Mail className="input-icon" />
+            <input 
+              type="email"
+              placeholder="Email Address"
+              value={signUpData.email}
+              onChange={(e) => setSignUpData({...signUpData, email: e.target.value})}
+              className="auth-input"
+              required
+            />
+          </div>
         </div>
 
-        <div className="input-wrapper">
-          <Mail className="input-icon" />
-          <input 
-            type="email"
-            placeholder="Email Address"
-            value={signUpData.email}
-            onChange={(e) => setSignUpData({...signUpData, email: e.target.value})}
-            className="auth-input"
-            required
-          />
+        <div className="grid grid-cols-2 gap-4">
+          <div className="input-wrapper">
+            <Phone className="input-icon" />
+            <input 
+              placeholder="Phone Number"
+              value={signUpData.phone}
+              onChange={(e) => setSignUpData({...signUpData, phone: e.target.value})}
+              className="auth-input"
+              required
+            />
+          </div>
+
+          <div className="input-wrapper">
+            <Calendar className="input-icon" />
+            <input 
+              type="number"
+              placeholder="Age"
+              value={signUpData.age}
+              onChange={(e) => setSignUpData({...signUpData, age: e.target.value})}
+              className="auth-input"
+              required
+            />
+          </div>
         </div>
 
-        <div className="input-wrapper">
-          <Phone className="input-icon" />
-          <input 
-            placeholder="Phone Number"
-            value={signUpData.phone}
-            onChange={(e) => setSignUpData({...signUpData, phone: e.target.value})}
-            className="auth-input"
-            required
-          />
-        </div>
-
-        <div className="input-wrapper">
-          <Calendar className="input-icon" />
-          <input 
-            type="number"
-            placeholder="Age"
-            value={signUpData.age}
-            onChange={(e) => setSignUpData({...signUpData, age: e.target.value})}
-            className="auth-input"
-            required
-          />
-        </div>
-        
         <div className="input-wrapper">
           <Lock className="input-icon" />
           <input 
@@ -385,8 +391,7 @@ export const AuthPortal: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
         <motion.button 
           type="submit"
-          className="classic-btn w-full  text-center justify-center btn-primary"
-         
+          className="classic-btn w-full text-center justify-center btn-primary"
         >
           Proceed to Payment
         </motion.button>
