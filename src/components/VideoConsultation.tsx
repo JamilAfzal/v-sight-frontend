@@ -8,7 +8,7 @@ import {
   BarChart, Star, Send, Layout, Maximize2
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { Appointment } from '../types';
+import { Appointment } from '../types/index';
 import { cn } from '../lib/utils';
 
 interface Props {

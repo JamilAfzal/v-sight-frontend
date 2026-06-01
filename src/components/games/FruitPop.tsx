@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Trophy, Timer, Target, RefreshCcw, X, Award, ChevronLeft, Sun, Moon, Video, Cpu, User } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn } from '../../lib/utils';
 
 type AgeGroup = 'toddler' | 'child' | 'teen';
 type ContrastMode = 'normal' | 'high' | 'low';

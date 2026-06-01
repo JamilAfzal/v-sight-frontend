@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Patient, Staff, Role, Appointment, FinanceRecord, PricingConfig } from '../types';
+import { Patient, Staff, Role, Appointment, FinanceRecord, PricingConfig } from '../types/index';
 import { SEED_STAFF, SEED_PATIENTS, SEED_PRICING, INITIAL_APPOINTMENTS } from '../seed';
 
 interface AuthContextType {

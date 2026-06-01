@@ -6,9 +6,9 @@ import {
   FileText, Users, DollarSign, PieChart as PieChartIcon, Activity,
   Shield, ArrowLeft
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { Role, Staff, Patient } from '../types';
-import { cn } from '../lib/utils';
+import { useAuth } from '../../context/AuthContext';
+import { Role, Staff, Patient } from '../../types/index';
+import { cn } from '../../lib/utils';
 
 interface NavItem {
   id: string;

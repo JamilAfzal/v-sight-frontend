@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { 
   Gamepad2, Calendar, Eye, Activity, Award, 
   ChevronRight, Play, History, Target, LineChart as LineChartIcon,
@@ -10,16 +10,16 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, 
   ResponsiveContainer 
 } from 'recharts';
-import { GAMES } from '../constants';
-import { cn } from '../lib/utils';
-import FruitPop from '../components/FruitPop';
-import { GameSession, Patient, Appointment, AppointmentStatus } from '../types';
-import { VideoConsultation } from '../components/VideoConsultation';
+import { GAMES } from '../../constants/index';
+import { cn } from '../../lib/utils';
+import FruitPop from '../../components/games/FruitPop';
+import { GameSession, Patient, Appointment, AppointmentStatus } from '../../types/index';
+import { VideoConsultation } from '../../components/VideoConsultation';
 
-import VisionSudoku from '../components/VisionSudoku';
-import FindTheGhost from '../components/FindTheGhost';
-import ShapeMemoryPalace from '../components/ShapeMemoryPalace';
-import MazeNavigator from '../components/MazeNavigator';
+import VisionSudoku from '../../components/games/VisionSudoku';
+import FindTheGhost from '../../components/games/FindTheGhost';
+import ShapeMemoryPalace from '../../components/games/ShapeMemoryPalace';
+import MazeNavigator from '../../components/games/MazeNavigator';
 
 export const PatientPortal: React.FC<{ activeTab: string }> = ({ activeTab }) => {
   const { user, staff, appointments, addAppointment, updatePatient, updateAppointment } = useAuth();

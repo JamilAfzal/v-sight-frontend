@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, Award, Navigation, Map as MapIcon, ChevronUp, ChevronDown, ChevronRight, ChevronLeft as ChevronLeftIcon, Zap } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn } from '../../lib/utils';
 
 type VisionMode = 'A' | 'B' | 'C'; // A: Peripheral (Center masked), B: Central (Outer blurred), C: Normal
 

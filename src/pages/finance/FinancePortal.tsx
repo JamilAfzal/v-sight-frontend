@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { 
   DollarSign, PieChart as PieChartIcon, TrendingUp, 
   CreditCard, ArrowUpRight, ArrowDownRight, Settings,
@@ -9,7 +9,7 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, 
   ResponsiveContainer, PieChart, Pie, Cell 
 } from 'recharts';
-import { cn } from '../lib/utils';
+import { cn } from '../../lib/utils';
 
 const COLORS = ['#818cf8', '#a855f7', '#10b981', '#f59e0b'];
 

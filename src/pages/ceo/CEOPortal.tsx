@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { 
   Activity, Globe, Zap, 
   Shield, DollarSign, Users, Award, 
@@ -13,12 +13,12 @@ import {
   PieChart, Pie, Cell, 
   BarChart, Bar
 } from 'recharts';
-import { cn } from '../lib/utils';
-import { FinancePortal } from './FinancePortal';
-import { AdminPortal } from './AdminPortal';
-import { DoctorPortal } from './DoctorPortal';
-import { PatientPortal } from './PatientPortal';
-import { SystemConfig } from '../types';
+import { cn } from '../../lib/utils';
+import { FinancePortal } from '../finance/FinancePortal';
+import { AdminPortal } from '../admin/AdminPortal';
+import { DoctorPortal } from '../doctor/DoctorPortal';
+import { PatientPortal } from '../patient/PatientPortal';
+import { SystemConfig } from '../../types/index';
 
 export const CEOPortal: React.FC<{ activeTab: string; onNavigate: (tab: string) => void }> = ({ activeTab, onNavigate }) => {
   const { pricingConfig, staff, patients, appointments, updatePricing, updateAppointment } = useAuth();

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { 
   Users, UserPlus, Target, Layout, Activity,
   Shield, Key, Trash2, Edit, X, Search,
   Calendar, Clock, CheckCircle, AlertCircle, FileText
 } from 'lucide-react';
-import { cn } from '../lib/utils';
-import { Staff, Patient, Appointment } from '../types';
+import { cn } from '../../lib/utils';
+import { Staff, Patient, Appointment } from '../../types/index';
 
 export const AdminPortal: React.FC<{ activeTab: string; setActiveTab: (tab: string) => void }> = ({ activeTab, setActiveTab }) => {
   const { staff, patients, appointments, updateAppointment, addStaff, removeStaff, updateStaff, updatePatient, removePatient, logout } = useAuth();

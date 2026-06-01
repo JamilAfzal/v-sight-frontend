@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { Lock, Mail, User, Phone, Calendar, ArrowRight, HelpCircle, CreditCard, CheckCircle, Sparkles, Shield, Zap, Eye, EyeOff } from 'lucide-react';
-import { cn } from '../lib/utils';
-import { Patient, Plan } from '../types';
+import { cn } from '../../lib/utils';
+import { Patient, Plan } from '../../types/index';
 
 const PLAN_DETAILS = {
   trial: { price: 'PKR 100', duration: '7 days', features: ['Basic exercises', 'Daily progress tracking', 'Email support'] },

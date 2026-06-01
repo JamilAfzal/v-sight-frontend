@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { 
   Users, Calendar, Activity, Eye, History, 
   Video, MessageSquare, ChevronRight, User, Search,
   Clock, CheckCircle, XCircle, AlertCircle, Bell, Settings,
   Filter, Play, Save, Phone, Info, FileText
 } from 'lucide-react';
-import { cn } from '../lib/utils';
-import { Patient, Staff, Appointment, AppointmentStatus } from '../types';
-import { AvailabilityManager } from '../components/AvailabilityManager';
-import { VideoConsultation } from '../components/VideoConsultation';
+import { cn } from '../../lib/utils';
+import { Patient, Staff, Appointment, AppointmentStatus } from '../../types/index';
+import { AvailabilityManager } from '../../components/AvailabilityManager';
+import { VideoConsultation } from '../../components/VideoConsultation';
 
 export const DoctorPortal: React.FC<{ activeTab: string }> = ({ activeTab }) => {
   const { patients, appointments, user, updateAppointment, updatePatient, addAppointment, notifications, updateNotifications, updateStaff } = useAuth();
